@@ -1,24 +1,12 @@
-# RYUKO REMOTE Android Target
+# RYUKO REMOTE — Live View Source
 
-Native Kotlin Android app for the RYUKO REMOTE pairing flow.
+This package is a consent-based live-screen-viewing starter.
 
-## Safety and permissions
+- TARGET: Android app with pairing approval, Android MediaProjection permission prompt, visible foreground notification, and a stop button.
+- HOST: browser page for pairing and viewing approved JPEG frames.
+- SERVER: WebSocket relay that forwards frames only for an approved pairing session.
+- No remote taps, typing, file access, camera, microphone, or hidden monitoring.
 
-- Requests Internet permission only.
-- Remains visibly open during pairing.
-- Requires the phone owner to approve or decline each HOST pairing request.
-- Pairing does not grant screen viewing, touch/input control, or file access.
+The Android source has not been compiled in this environment. Treat this as source code for testing, not a verified APK. Open `android/` in Android Studio or use the included GitHub Actions workflow.
 
-## Build
-
-Use Android Studio with JDK 17 and Android SDK 35, or use a machine with Gradle 8.9 installed:
-
-```bash
-gradle --no-daemon :app:assembleDebug
-```
-
-The debug APK is created at:
-
-`app/build/outputs/apk/debug/app-debug.apk`
-
-The GitHub Actions workflow in `.github/workflows/android-build.yml` builds and uploads the APK when changes are pushed to `master`.
+Run the server with `cd server && npm install && npm start`. Serve `host/` over HTTPS and set `WS_URL` in `host/index.html` to the server's secure WebSocket URL.
